@@ -1,5 +1,13 @@
 'use strict';
 
+/**
+ * @global-route SECURITY_REVIEWED
+ * Reason: Email provider management (suppression lists, webhook processing).
+ * GET /suppressions reads a platform-wide suppression list, not per-school
+ * data. Write operations require requireAdminAuth. Provider webhook callbacks
+ * are authenticated via EMAIL_WEBHOOK_SECRET inside the controller.
+ */
+
 const express = require('express');
 const router = express.Router();
 const { requireAdminAuth } = require('../middleware/auth');
